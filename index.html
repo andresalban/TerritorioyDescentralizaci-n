@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Territorio y Descentralización en la Constitución</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Degradado más vibrante con tonos cálidos y fríos */
+            background: linear-gradient(135deg, #FFECB3 0%, #E0F7FA 50%, #B3E5FC 100%); 
+            background-attachment: fixed;
+        }
+        
+        /* 2. Efecto de elevación en tarjetas al pasar el ratón */
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .card:hover {
+            transform: translateY(-3px); /* Pequeño levantamiento */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 1. Animación de entrada de contenido principal (Fade-in) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .content-transition {
+            opacity: 0;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* 3. Animación de las opciones del quiz (Scale-in) */
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .icfes-option {
+            transform: scale(0.98);
+            opacity: 0;
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+        /* 4. Animación de entrada escalonada para elementos de lista/grilla (Nuevo) */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-item {
+            opacity: 0;
+            animation: slideInUp 0.5s ease-out forwards;
+        }
+
+        /* Estilo para botones deshabilitados de navegación */
+        .disabled-nav {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Colores de énfasis definidos para las pestañas activas */
+        .active-intro { background-color: #3B82F6; border-color: #3B82F6; color: white; } /* blue-500 */
+        .active-previas { background-color: #16A34A; border-color: #16A34A; color: white; } /* green-600 */
+        .active-general { background-color: #2563EB; border-color: #2563EB; color: white; } /* blue-600 */
+        .active-entidades { background-color: #EA580C; border-color: #EA580C; color: white; } /* orange-600 */
+        .active-icfes { background-color: #CA8A04; border-color: #CA8A04; color: white; } /* yellow-600/amber-600 */
+        .active-autor { background-color: #7C3Aed; border-color: #7C3Aed; color: white; } /* violet-600 */
+
+        /* Estilo para la foto de perfil en la sección de Autor */
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border: 4px solid #7C3Aed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl p-6 sm:p-10">
+
+        <!-- Título Principal -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-2">
+                Territorio y Descentralización en Colombia
+            </h1>
+            <p class="text-lg text-blue-600 font-semibold">Una mirada desde la Constitución de 1991</p>
+        </header>
+
+        <!-- Sección de Navegación (Tabs) -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8" id="tab-buttons">
+            <!-- NOTA: El color inicial se establece con JS -->
+            <button data-tab="intro" class="tab-button px-4 py-2 text-sm font-semibold rounded-full border-2 border-gray-300 hover:bg-blue-100 transition duration-200">
+                Introducción
+            </button>
+            <button data-tab="previas" class="tab-button px-4 py-2 text-sm font-semibold rounded-full border-2 border-gray-300 hover:bg-blue-100 transition duration-200">
+                Preguntas Previas
+            </button>
+            <button data-tab="general" class="tab-button px-4 py-2 text-sm font-semibold rounded-full border-2 border-gray-300 hover:bg-blue-100 transition duration-200">
+                Concepto General
+            </button>
+            <button data-tab="entidades" class="tab-button px-4 py-2 text-sm font-semibold rounded-full border-2 border-gray-300 hover:bg-blue-100 transition duration-200">
+                Entidades Territoriales
+            </button>
+            
+            <button data-tab="icfes" class="tab-button px-4 py-2 text-sm font-semibold rounded-full border-2 border-gray-300 hover:bg-blue-100 transition duration-200">
+                Preguntas Diapositiva 11
+            </button>
+            <button data-tab="autor" class="tab-button px-4 py-2 text-sm font-semibold rounded-full border-2 border-gray-300 hover:bg-blue-100 transition duration-200">
+                Sobre mi
+            </button>
+        </div>
+
+        <!-- Contenido Interactivo - La clase 'content-transition' se maneja por JS -->
+        <div id="content-display" class="space-y-6">
+            <!-- El contenido se cargará aquí por JavaScript -->
+        </div>
+
+        <!-- Controles de Navegación (Anterior/Siguiente) -->
+        <div class="flex justify-between mt-8 pt-4 border-t border-gray-200">
+            <button id="prev-btn" class="px-6 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                ← Anterior
+            </button>
+            <button id="next-btn" class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                Siguiente →
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-8 pt-4 border-t border-gray-200 text-center text-sm text-gray-500">
+            <p class="mb-1">Catedra Antonio Nariño</p>
+            <p>Unidad III. Pedagogía para la paz y la reconciliación</p>
+            <p>2025-II</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- DATA DE LA PRESENTACIÓN ---
+        const content = {
+            // PESTAÑA  INTRODUCCIÓN 
+            intro: `
+                <div class="card bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500 text-center">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">¡Bienvenidos a Unidad III. Pedagogía para la paz y la reconciliación</h3>
+                    <p class="text-lg text-gray-700 mb-4">
+                        Hoy exploraremos un tema fundamental para entender cómo funciona Colombia:
+                        <span class="font-extrabold text-blue-600">Territorio y Descentralización.</span>
+                    </p>
+                    <hr class="border-blue-200 mb-4">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Objetivo de la Sesión</h4>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Que el estudiante comprenda cómo la Constitución de 1991 organiza el territorio colombiano, establece la descentralización como principio fundamental y reconoce la autonomía de entidades territoriales, valorando su importancia para la democracia y la participación ciudadana.
+                    </p>
+                </div>
+                <div class="mt-6 p-4 bg-gray-100 rounded-lg text-sm text-gray-600 text-center">
+                    
+                    <p class="mt-2">Antes de empezar con la teoría, haremos unas preguntas clave para activar tus conocimientos previos.</p>
+                </div>
+            `,
+            // PESTAÑA  PREVIAS 
+            previas: `
+                
+                <h3 class="text-xl font-bold text-gray-700 mb-3 mt-6">Preguntas de la diapositiva 3:</h3>
+                <ul class="space-y-4">
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3 border border-gray-200">
+                        <span class="text-xl text-green-600 font-bold">1.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">¿Quién crees que tiene más impacto en tu vida diaria: el Presidente, el Gobernador o el Alcalde? ¿Por qué?</p>
+                            <p class="text-gray-600 text-sm italic"><strong>Respuesta</strong> El Alcalde (y el gobierno municipal) generalmente tiene el impacto más directo y perceptible en la vida cotidiana de un ciudadano, debido a la gestión de servicios directos como basuras, seguridad y transporte local. la infraestructura de calles y parques.Sus decisiones sobre el presupuesto y los recursos se reflejan directamente en la calidad de vida en el vecindario o la ciudad.</p>
+                            <p class="text-gray-600 text-sm italic"> El gobernador esta en un nivel intermmedio que se encarga de Coordinar y supervisar a los municipios, gestionando servicios que tienen un alcance regional, como la infraestructura vial intermunicipal y los hospitales de alta complejidad.</p>
+
+                            <p class="text-gray-600 text-sm italic"> El presidente tiene el impacto más amplio, se encarga establecer leyes, políticas macroeconómicas y fiscales (como impuestos o transferencias de recursos) , y define los grandes marcos nacionales para la salud, la educación y el orden público. Su influencia es crucial, pero se ejecuta y se aterriza en la vida diaria a través de las autoridades departamentales y municipales (Gobernador y Alcalde). </p>
+
+                            <p class="text-gray-600 text-sm italic">En conclusion la descentralización busca precisamente que las decisiones sean cercanas a las necesidades locales , por lo que la autoridad local (el Alcalde) se convierte en el actor con mayor presencia y relevancia inmediata para el ciudadano </p>
+
+                        </div>
+                    </li>
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3 border border-gray-200">
+                        <span class="text-xl text-green-600 font-bold">2.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">¿Conoces una decisión tomada en tu municipio o departamento que haya cambiado tu vida cotidiana (ejemplo: transporte, salud, educación)?</p>
+                            <p class="text-gray-600 text-sm italic"> <strong>Respuesta</strong> En mi cuidad se esta presenta una problematica frente a la movilidad y el crecimiento ubanistico de la cuidad,la cuidad esta creciendo muy rapidamente y las vias que se tienen actualmete no son sufientes, desde hace varios gobiernos (alcaldes) han venido desarrollando proyectos de mejoras y de construccion de vias nuevas para tratar de mejorar la movilidad de la cuidad evitando congestion vehicular.Algunos de las obras desarrolladas son el puente deprimido de la carrera 17,la intervencion de la glorieta antonio nariño,la construcion de la estacion de buses del norte,intervencion de la carrera 2,actualmente esta en construcion la avenida de los proceres.</p>
+                        </div>
+                    </li>
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3 border border-gray-200">
+                        <span class="text-xl text-green-600 font-bold">3.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">¿Crees que en Colombia las regiones tienen suficiente autonomía para decidir sobre sus problemas locales o aún depende todo del gobierno nacional?</p>
+                            <p class="text-gray-600 text-sm italic"><strong>Respuesta</strong> Creo que las regiones tienen la autonomia suficiente para decidir que problemas solucionar, pero creo que tambien depende mucho de los recursos que cada municipio maneje y aqui es donde entra la gobernacion y la presidencia, pues en algunos casos se necesita que el gobierno departemental y desde presidencia hagan aportes economicos para que sea posible solucionar algunas problematicas.</p>
+                        </div>
+                    </li>
+                </ul>
+            `,
+            // PESTAÑA CONCEPTO GENERAL 
+            general: `
+                <div class="card bg-blue-50 p-6 rounded-xl border-l-4 border-blue-600">
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">¿Qué es la Descentralización?</h3>
+                    <p class="text-gray-700">La Descentralización Administrativa  se define como el mecanismo mediante el cual el Estado unitario colombiano transfiere competencias y funciones de carácter técnico y de gestión a entidades territoriales autónomas (como departamentos, municipios y distritos) o a entidades especializadas.</p>
+                    <p class="mt-3 text-sm text-gray-600 font-semibold">Objetivo: Acercar el poder al ciudadano para una gestión más eficiente y adaptada a las necesidades locales.</p>
+                </div>
+                <h3 class="text-xl font-bold text-gray-700 mb-3 mt-6">Importancia:</h3>
+                <ul class="space-y-3">
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3">
+                        <span class="text-xl text-blue-600 font-bold">1.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">Cercanía y Adaptación</p>
+                            <p class="text-gray-600 text-sm">Las decisiones enfocadas en cubrr las necesidades locales (e.g., no es lo mismo la política de transporte en una ciudad grande que en un municipio rural).</p>
+                        </div>
+                    </li>
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3">
+                        <span class="text-xl text-blue-600 font-bold">2.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">Participación Ciudadana</p>
+                            <p class="text-gray-600 text-sm">Promueve a que el cuidadano sienta que su voz tiene un impacto directo en su entorno inmediato a traves del voto popular</p>
+                        </div>
+                    </li>
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3">
+                        <span class="text-xl text-blue-600 font-bold">3.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">Desarrollo Regional</p>
+                            <p class="text-gray-600 text-sm">Evita la concentración de recursos y poder en las unidades central del estado, fomentando un desarrollo equilibrado en todo el país.</p>
+                        </div>
+                    </li>
+
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3">
+                        <span class="text-xl text-blue-600 font-bold">4.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">Transferencia de Funciones</p>
+                            <p class="text-gray-600 text-sm">Consiste en el traslado de potestades, recursos, y la capacidad de decisión en la provisión de ciertos servicios públicos y sociales desde el Gobierno Central hacia las entidades territoriales.</p>
+                        </div>
+                    </li>
+
+                    <li class="card bg-white p-4 rounded-lg flex items-start space-x-3">
+                        <span class="text-xl text-blue-600 font-bold">5.</span>
+                        <div>
+                            <p class="font-semibold text-gray-800">Separación Jurídica</p>
+                            <p class="text-gray-600 text-sm">Las funciones administrativas se otorgan a personas jurídicas públicas diferentes y separadas del poder central (en el caso de la descentralización territorial), aunque el Estado unitario mantiene una función coordinadora o de tutela.</p>
+                        </div>
+                    </li>
+
+
+                </ul>
+            `,
+            // PESTAÑA ENTIDADES 
+            entidades: `
+                <div class="card bg-orange-50 p-6 rounded-xl border-l-4 border-orange-600 mb-6">
+                    <h3 class="text-xl font-bold text-orange-800 mb-3">Entidades Territoriales Autónomas</h3>
+                    <p class="text-gray-700">La Constitución define claramente quiénes son las entidades territoriales, sentando las bases de la autonomía.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="card bg-white p-5 rounded-xl border-t-4 border-orange-600">
+                        <p class="font-bold text-lg text-orange-800">Municipios</p>
+                        <p class="text-sm text-gray-700 mt-1">Liderados por Alcaldes y Concejos Municipales. Mayor impacto directo en la vida diaria (seguridad, basuras, parques).</p>
+                    </div>
+                    <div class="card bg-white p-5 rounded-xl border-t-4 border-orange-600">
+                        <p class="font-bold text-lg text-orange-800">Departamentos</p>
+                        <p class="text-sm text-gray-700 mt-1">Dirigidos por Gobernadores y Asambleas Departamentales. Coordinan y supervisan la gestión regional.</p>
+                    </div>
+                    <div class="card bg-white p-5 rounded-xl border-t-4 border-orange-600">
+                        <p class="font-bold text-lg text-orange-800">Distritos Especiales</p>
+                        <p class="text-sm text-gray-700 mt-1">Grandes ciudades (Bogotá, Medellín, Cartagena, etc.) con un régimen administrativo, fiscal y político especial debido a su importancia.</p>
+                    </div>
+                    <div class="card bg-white p-5 rounded-xl border-t-4 border-orange-600">
+                        <p class="font-bold text-lg text-orange-800">Territorios Indígenas</p>
+                        <p class="text-sm text-gray-700 mt-1">Tienen reconocimiento de autonomía y derecho a gobernarse por sus propias autoridades, conforme a sus usos y costumbres.</p>
+                    </div>
+                </div>
+            `,
+            
+            // PESTAÑA PREGUNTAS DIAPOSITIVA 11
+            icfes: `
+                <div class="card bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-600 mb-6">
+                    <h3 class="2xl font-bold text-yellow-800">Pregunta de Aplicación</h3>
+                    <p class="text-gray-700">Aplica tus conocimientos sobre autonomía local vs. interés nacional.</p>
+                </div>
+                
+                <div id="icfes-quiz" class="bg-gray-50 p-5 rounded-xl shadow-inner">
+                    <p class="mb-4 text-gray-700 font-medium">
+                        <strong>Escenario:</strong> Para solucionar los problemas de basura de la capital se decidió construir un relleno sanitario en un municipio cercano. El proyecto cuenta con licencias y acuerdo con la alcaldía. Sin embargo, en una consulta popular, los habitantes del municipio votaron 96% en contra, porque consideran que amenaza su salud y el ecosistema.
+                    </p>
+                    <p class="mb-4 text-gray-800 font-bold">
+                        En esta situación, ¿cuáles de los siguientes aspectos están en conflicto?
+                    </p>
+
+                    <div class="space-y-3">
+                        <button data-answer="A" class="icfes-option w-full text-left p-3 rounded-lg border-2 border-gray-200 hover:bg-yellow-100 transition duration-200">
+                            A. La salubridad de la capital y la voluntad de los habitantes del municipio.
+                        </button>
+                        <button data-answer="B" class="icfes-option w-full text-left p-3 rounded-lg border-2 border-gray-200 hover:bg-yellow-100 transition duration-200">
+                            B. El medio ambiente en la capital y la voluntad del gobierno departamental.
+                        </button>
+                        <button data-answer="C" class="icfes-option w-full text-left p-3 rounded-lg border-2 border-gray-200 hover:bg-yellow-100 transition duration-200">
+                            C. La economía del municipio y las políticas medioambientales de la capital.
+                        </button>
+                        <button data-answer="D" class="icfes-option w-full text-left p-3 rounded-lg border-2 border-gray-200 hover:bg-yellow-100 transition duration-200">
+                            D. Las políticas económicas de la alcaldía del municipio y la salubridad de la capital.
+                        </button>
+                    </div>
+                    <!-- El feedback se mostrará aquí -->
+                    <div id="icfes-feedback" class="mt-4 p-3 rounded-lg font-semibold hidden"></div>
+                </div>
+            `,
+            // NUEVA PESTAÑA SOBRE MI
+            autor: `
+                <div class="card bg-purple-50 p-6 rounded-xl border-l-4 border-violet-600 text-center">
+                    <div class="flex flex-col items-center">
+                        <img src="https://avatars.githubusercontent.com/u/26071883?v=4" alt="Foto del Autor" class="profile-pic rounded-full mb-4">
+                        <h3 class="text-2xl font-bold text-violet-800 mb-2">Sobre mi</h3>
+                        <p class="text-lg text-gray-700 max-w-xl mx-auto">
+                            Este material fue diseñado por <strong>Andrés Felipe Albán Díaz</strong> estudiante de Licenciatura en Tecnología e Informática de la univerisadad Antonio Nariño.
+                        </p>
+                    </div>
+                    <hr class="border-violet-200 my-4">
+                    <div class="grid sm:grid-cols-2 gap-4 text-left">
+                        <div>
+                            <p class="font-semibold text-violet-600">Rol Educativo:</p>
+                            <p class="text-gray-700">Estudiante de Licenciatura en Tecnología e Informática </p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-violet-600">Curso:</p>
+                            <p class="text-gray-700">Catedra Antonio Nariño</p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <p class="font-semibold text-violet-600">Contacto</p>
+                            <p class="text-gray-700">Correo: aalban500@uan.edu.co | <a href="https://github.com/andresalban?tab=repositories" target="_blank" >Github</a></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-3 bg-violet-100 rounded-lg text-sm text-violet-800">
+                        <p>¡Gracias!</p>
+                    </div>
+                </div>
+            `
+        };
+
+        const icfesAnswer = 'A';
+        const icfesFeedback = {
+            A: {
+                correct: true,
+                message: "¡Correcto! La opción A es la que mejor describe la colisión. El conflicto principal se da entre la necesidad colectiva (salubridad de la capital) y la voluntad democrática de una comunidad local (voluntad de los habitantes), que teme la afectación de su salud y patrimonio."
+            },
+            B: {
+                correct: false,
+                message: "Incorrecto. El conflicto no es sobre el medio ambiente 'en la capital'. Además, el gobierno departamental está a favor del proyecto."
+            },
+            C: {
+                correct: false,
+                message: "Incorrecto. Aunque la economía puede verse afectada, el conflicto directo es la salubridad vs. la voluntad popular. Además, el proyecto cuenta con licencias ambientales requeridas."
+            },
+            D: {
+                correct: false,
+                message: "Incorrecto. El conflicto es entre el interés de la capital y la voluntad de los habitantes, no entre las 'políticas económicas de la alcaldía' y la salubridad."
+            }
+        };
+
+        // Mapeo de pestañas a clases CSS para el estado activo
+        const activeClassMap = {
+            intro: 'active-intro', // NUEVA CLASE
+            previas: 'active-previas',
+            general: 'active-general',
+            entidades: 'active-entidades',
+            icfes: 'active-icfes',
+            autor: 'active-autor' // NUEVA CLASE
+        };
+
+        // --- LÓGICA DE LA APLICACIÓN (SIN AUDIO) ---
+
+        const contentDisplay = document.getElementById('content-display');
+        const tabButtons = document.getElementById('tab-buttons');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        // Orden de las pestañas para la navegación secuencial
+        const tabKeys = ['intro', 'previas', 'general', 'entidades', 'icfes', 'autor']; // AUTOR AÑADIDO
+        let currentTabIndex = 0; // Inicializar en la introducción
+
+        // Función para aplicar animaciones escalonadas
+        function applyStaggeredAnimations() {
+            const tabName = tabKeys[currentTabIndex];
+            let itemsToStagger = [];
+
+            // Selectores basados en la estructura de cada pestaña
+            if (tabName === 'previas' || tabName === 'general') {
+                // Selecciona los elementos <li> con la clase .card
+                itemsToStagger = contentDisplay.querySelectorAll('ul li.card');
+            } else if (tabName === 'entidades'  || tabName === 'autor') {
+                // Selecciona los elementos <div> con la clase .card dentro de las grillas (excluyendo el primer card si es el de título/resumen)
+                const cardContainers = contentDisplay.querySelectorAll('.card');
+                // Si hay más de un card, escalona todos menos el primero
+                if (cardContainers.length > 0) {
+                     itemsToStagger = Array.from(cardContainers).slice(1);
+                }
+            }
+            
+            // Aplicar la animación y el retraso
+            itemsToStagger.forEach((item, index) => {
+                item.classList.add('stagger-item');
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+
+
+        // Función para actualizar el estado de los botones de navegación
+        function updateNavigationButtons() {
+            // Botón Anterior
+            prevBtn.disabled = (currentTabIndex === 0);
+            if (currentTabIndex === 0) {
+                prevBtn.classList.add('disabled-nav');
+                prevBtn.classList.remove('hover:bg-gray-300');
+            } else {
+                prevBtn.classList.remove('disabled-nav');
+                prevBtn.classList.add('hover:bg-gray-300');
+            }
+
+            // Botón Siguiente
+            nextBtn.disabled = (currentTabIndex === tabKeys.length - 1);
+            if (currentTabIndex === tabKeys.length - 1) {
+                nextBtn.classList.add('disabled-nav');
+                nextBtn.classList.remove('hover:bg-blue-700');
+            } else {
+                nextBtn.classList.remove('disabled-nav');
+                nextBtn.classList.add('hover:bg-blue-700');
+            }
+        }
+        
+        // Función principal para cambiar de pestaña (recibe el índice)
+        function changeTab(index) {
+            if (index < 0 || index >= tabKeys.length) return;
+            
+            // Transición: 1. Iniciar Fade-out (Control manual para la transición suave)
+            contentDisplay.classList.remove('content-transition');
+            contentDisplay.style.opacity = '0';
+            contentDisplay.style.transform = 'translateY(10px)';
+            
+            // Esperar un poco para el efecto de fade-out antes de cambiar
+            setTimeout(() => {
+                currentTabIndex = index;
+                const tabName = tabKeys[currentTabIndex];
+                const activeClass = activeClassMap[tabName];
+
+                // 2. Desplazar la vista al inicio del contenido
+                contentDisplay.scrollTop = 0;
+
+                // 3. Actualizar contenido
+                contentDisplay.innerHTML = content[tabName];
+                
+                // 4. Iniciar animación de entrada del contenido principal
+                contentDisplay.classList.add('content-transition');
+
+                // 5. Aplicar animación escalonada o inicializar Quiz
+                if (tabName === 'icfes') {
+                    initializeIcfesQuiz();
+                } else if (tabName !== 'intro') {
+                    // Aplicar animación escalonada a las listas y grillas de contenido (excluyendo 'intro')
+                    applyStaggeredAnimations();
+                }
+
+                // 6. Actualizar botones de pestaña (Aplicar el color de énfasis)
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    const tabKey = btn.dataset.tab;
+                    // Remover todas las clases de activación/color
+                    Object.values(activeClassMap).forEach(cls => btn.classList.remove(cls));
+                    btn.classList.remove('active-tab', 'border-blue-600', 'hover:bg-blue-600', 'hover:text-white');
+                    
+                    // Resetear al estado inactivo
+                    btn.classList.add('border-gray-300', 'hover:bg-blue-100', 'text-gray-700');
+
+
+                    if (tabKey === tabName) {
+                        // Aplicar el color de énfasis y sobreescribir el estado inactivo
+                        btn.classList.add(activeClass);
+                        btn.classList.remove('border-gray-300', 'hover:bg-blue-100', 'text-gray-700');
+                    }
+                });
+
+                // 7. Actualizar controles de navegación
+                updateNavigationButtons();
+            }, 150); // Tiempo de espera para que se vea la transición de salida
+
+        }
+
+        // Funciones de navegación para los botones Anterior/Siguiente
+        function goToNext() {
+            changeTab(currentTabIndex + 1);
+        }
+
+        function goToPrev() {
+            changeTab(currentTabIndex - 1);
+        }
+
+        // Función para inicializar los listeners del quiz (necesario porque el contenido es dinámico)
+        function initializeIcfesQuiz() {
+            const currentIcfesQuiz = document.getElementById('icfes-quiz');
+            if (!currentIcfesQuiz) return;
+
+            const icfesFeedbackElement = document.getElementById('icfes-feedback');
+            const icfesOptions = currentIcfesQuiz.querySelectorAll('.icfes-option');
+
+            icfesOptions.forEach((option, index) => {
+                // Remover listeners antiguos si existen (por si acaso) y agregar el nuevo
+                option.removeEventListener('click', handleIcfesClick);
+                option.addEventListener('click', handleIcfesClick);
+                
+                // Asegurarse de que están habilitados al cargar la pestaña
+                option.disabled = false;
+                
+                // Limpiar todos los estilos de resultado y deshabilitado
+                option.classList.remove('bg-green-200', 'bg-red-200', 'border-green-500', 'border-red-500', 'bg-gray-50', 'text-gray-600', 'cursor-default', 'font-bold');
+                
+                // Reiniciar estilos de interacción
+                option.classList.add('border-gray-200', 'hover:bg-yellow-100'); 
+                
+                icfesFeedbackElement.classList.add('hidden');
+                icfesFeedbackElement.classList.remove('bg-red-100', 'bg-green-100', 'text-green-800', 'text-red-800');
+
+                // Aplicar retraso para la animación de escala (scaleIn)
+                option.style.animationDelay = `${index * 0.05}s`;
+            });
+        }
+
+        // Handler de clic del ICFES
+        function handleIcfesClick(event) {
+            const option = event.currentTarget;
+            const selectedAnswer = option.dataset.answer;
+            const feedback = icfesFeedback[selectedAnswer];
+
+            const icfesFeedbackElement = document.getElementById('icfes-feedback');
+            const icfesOptions = document.querySelectorAll('.icfes-option');
+            
+            // Mostrar feedback
+            icfesFeedbackElement.classList.remove('hidden');
+            icfesFeedbackElement.textContent = feedback.message;
+
+            // 1. Estilizar todas las opciones a un estado deshabilitado (gris claro)
+            icfesOptions.forEach(opt => {
+                // Quitar estilos de interacción
+                opt.classList.remove('hover:bg-yellow-100', 'bg-red-200', 'bg-green-200', 'border-green-500', 'border-red-500');
+                
+                // Aplicar estilo base deshabilitado para las no seleccionadas
+                opt.classList.add('bg-gray-50', 'text-gray-600', 'cursor-default'); 
+                opt.disabled = true;
+                opt.style.animation = 'none';
+            });
+
+            // 2. Estilizar la respuesta seleccionada y resaltar la correcta si es necesario
+            if (feedback.correct) {
+                // Seleccionada es Correcta (A)
+                option.classList.remove('bg-gray-50', 'text-gray-600');
+                option.classList.add('bg-green-200', 'border-green-500', 'font-bold');
+                icfesFeedbackElement.classList.add('bg-green-100', 'text-green-800');
+                icfesFeedbackElement.classList.remove('bg-red-100', 'text-red-800');
+            } else {
+                // Seleccionada es Incorrecta (B, C o D)
+                option.classList.remove('bg-gray-50', 'text-gray-600');
+                option.classList.add('bg-red-200', 'border-red-500', 'font-bold');
+                icfesFeedbackElement.classList.add('bg-red-100', 'text-red-800');
+                icfesFeedbackElement.classList.remove('bg-green-100', 'text-green-800');
+                
+                // Resaltar la respuesta correcta (A) con el mismo estilo de "correcta"
+                const correctOption = document.querySelector(`[data-answer="${icfesAnswer}"]`);
+                correctOption.classList.remove('bg-gray-50', 'text-gray-600');
+                correctOption.classList.add('bg-green-200', 'border-green-500', 'font-bold');
+            }
+        }
+
+
+        // Event listeners para los botones de navegación
+        nextBtn.addEventListener('click', goToNext);
+        prevBtn.addEventListener('click', goToPrev);
+
+        // Event listeners para los botones de las pestañas (actualizado para usar el índice)
+        tabButtons.addEventListener('click', (event) => {
+            const target = event.target.closest('.tab-button');
+            if (target) {
+                const tabName = target.dataset.tab;
+                const index = tabKeys.indexOf(tabName);
+                if (index !== -1 && index !== currentTabIndex) {
+                    changeTab(index);
+                }
+            }
+        });
+        
+        // Agregar listener para botones de opción del quiz
+        document.addEventListener('click', (event) => {
+            if (event.target.classList.contains('icfes-option') && !event.target.disabled) {
+                handleIcfesClick(event);
+            }
+        });
+
+
+        // Inicializar con la primera pestaña (índice 0)
+        setTimeout(() => changeTab(0), 50);
+
+    </script>
+
+</body>
+</html>
+
